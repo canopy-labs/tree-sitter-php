@@ -1301,27 +1301,7 @@
         "required": true,
         "types": [
           {
-            "type": "clone_expression",
-            "named": true
-          },
-          {
-            "type": "error_suppression_expression",
-            "named": true
-          },
-          {
-            "type": "include_expression",
-            "named": true
-          },
-          {
-            "type": "include_once_expression",
-            "named": true
-          },
-          {
-            "type": "primary_expression",
-            "named": true
-          },
-          {
-            "type": "unary_op_expression",
+            "type": "expression",
             "named": true
           }
         ]

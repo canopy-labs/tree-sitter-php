@@ -657,8 +657,25 @@ module.exports = function defineGrammar(dialect) {
 
       _return_type: $ => seq(':', field('return_type', choice($.type, $.bottom_type))),
 
-      _const_element: $ => seq($.name, '=', $.expression),
-      _class_const_element: $ => seq(reserved('nothing', $.name), '=', $.expression),
+      _const_element: $ => seq(
+        choice(
+          $.name,
+          alias(choice(...[
+            'bool', 'float', 'int', 'iterable', 'mixed', 'object', 'string', 'void',
+          ].map(type => keyword(type, false))), $.name),
+        ),
+        '=',
+        $.expression,
+      ),
+      _class_const_element: $ => seq(
+        choice(
+          reserved('nothing', $.name),
+          alias($.primitive_type, $.name),
+          alias(keyword('namespace', false), $.name),
+        ),
+        '=',
+        $.expression,
+      ),
 
       echo_statement: $ => seq(keyword('echo'), $._expressions, $._semicolon),
 
@@ -963,7 +980,17 @@ module.exports = function defineGrammar(dialect) {
 
       named_label_statement: $ => seq($.name, ':'),
 
-      expression_statement: $ => seq($.expression, $._semicolon),
+      expression_statement: $ => seq(
+        choice($.expression, alias($._void_cast_expression, $.cast_expression)),
+        $._semicolon,
+      ),
+
+      // `(void) f();` stands as a statement only, so a constant or a function
+      // named `void` is still read as one inside an expression.
+      _void_cast_expression: $ => seq(
+        field('type', alias(token(/\([ \t]*void[ \t]*\)/i), $.cast_type)),
+        field('value', $.expression),
+      ),
 
       expression: $ => choice(
         $.conditional_expression,
@@ -1292,13 +1319,22 @@ module.exports = function defineGrammar(dialect) {
           choice(
             reserved('nothing', $.name),
             keyword('array', false),
+            keyword('clone', false),
             keyword('fn', false),
             keyword('function', false),
+            keyword('include', false),
+            keyword('include_once', false),
+            keyword('list', false),
             keyword('match', false),
             keyword('namespace', false),
+            keyword('new', false),
             keyword('null', false),
+            keyword('print', false),
+            keyword('require', false),
+            keyword('require_once', false),
             keyword('static', false),
             keyword('throw', false),
+            keyword('yield', false),
             keyword('parent', false),
             keyword('self', false),
             /true|false/i,

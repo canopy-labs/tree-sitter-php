@@ -260,3 +260,180 @@ class Foo {
           (name)
           (string
             (string_content)))))))
+
+=========================================
+Named arguments spelled like a keyword
+=========================================
+
+<?php
+f(list: 1, new: $a, print: 2);
+f(clone: 1, include: 2, include_once: 3, require: 4, require_once: 5, yield: 6);
+new A(LIST: 1);
+f(new B, clone $a, print 1, list($b) = $c);
+
+---
+
+(program
+  (php_tag)
+  (expression_statement
+    (function_call_expression
+      (name)
+      (arguments
+        (argument
+          (name)
+          (integer))
+        (argument
+          (name)
+          (variable_name
+            (name)))
+        (argument
+          (name)
+          (integer)))))
+  (expression_statement
+    (function_call_expression
+      (name)
+      (arguments
+        (argument
+          (name)
+          (integer))
+        (argument
+          (name)
+          (integer))
+        (argument
+          (name)
+          (integer))
+        (argument
+          (name)
+          (integer))
+        (argument
+          (name)
+          (integer))
+        (argument
+          (name)
+          (integer)))))
+  (expression_statement
+    (object_creation_expression
+      (name)
+      (arguments
+        (argument
+          (name)
+          (integer)))))
+  (expression_statement
+    (function_call_expression
+      (name)
+      (arguments
+        (argument
+          (object_creation_expression
+            (name)))
+        (argument
+          (clone_expression
+            (variable_name
+              (name))))
+        (argument
+          (print_intrinsic
+            (integer)))
+        (argument
+          (assignment_expression
+            (list_literal
+              (variable_name
+                (name)))
+            (variable_name
+              (name))))))))
+
+=========================================
+Constants spelled like a keyword
+=========================================
+
+<?php
+class A {
+  const string LIST = 'a', NEW = 'b';
+  final public const ?int DEFAULT = null;
+  const string string = 'c';
+  const int = 1;
+  const NAMESPACE = 2;
+}
+const string = 1;
+
+---
+
+(program
+  (php_tag)
+  (class_declaration
+    (name)
+    (declaration_list
+      (const_declaration
+        (primitive_type)
+        (const_element
+          (name)
+          (string
+            (string_content)))
+        (const_element
+          (name)
+          (string
+            (string_content))))
+      (const_declaration
+        (final_modifier)
+        (visibility_modifier)
+        (optional_type
+          (primitive_type))
+        (const_element
+          (name)
+          (null)))
+      (const_declaration
+        (primitive_type)
+        (const_element
+          (name)
+          (string
+            (string_content))))
+      (const_declaration
+        (const_element
+          (name)
+          (integer)))
+      (const_declaration
+        (const_element
+          (name)
+          (integer)))))
+  (const_declaration
+    (const_element
+      (name)
+      (integer))))
+
+=========================================
+Void cast
+=========================================
+
+<?php
+(void) f();
+( VOID ) $a->b();
+$x = (void);
+(void());
+
+---
+
+(program
+  (php_tag)
+  (expression_statement
+    (cast_expression
+      (cast_type)
+      (function_call_expression
+        (name)
+        (arguments))))
+  (expression_statement
+    (cast_expression
+      (cast_type)
+      (member_call_expression
+        (variable_name
+          (name))
+        (name)
+        (arguments))))
+  (expression_statement
+    (assignment_expression
+      (variable_name
+        (name))
+      (parenthesized_expression
+        (name))))
+  (expression_statement
+    (parenthesized_expression
+      (function_call_expression
+        (name)
+        (arguments)))))
