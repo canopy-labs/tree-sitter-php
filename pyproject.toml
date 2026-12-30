@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "tree-sitter-php"
 description = "PHP grammar for tree-sitter"
-version = "0.24.2"
+version = "0.24.2+canopy.2"
 keywords = ["incremental", "parsing", "tree-sitter", "php"]
 classifiers = [
   "Intended Audience :: Developers",
@@ -18,7 +18,7 @@ authors = [
   { name = "Amaan Qureshi", email = "amaanq12@gmail.com" },
 ]
 requires-python = ">=3.10"
-license = "LICENSE"
+license = "MIT"
 readme = "README.md"
 
 [project.urls]
