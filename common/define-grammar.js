@@ -90,6 +90,7 @@ module.exports = function defineGrammar(dialect) {
 
       [$.namespace_name],
       [$.heredoc_body],
+      [$.parenthesized_expression, $.argument],
     ],
 
     externals: $ => [
@@ -994,7 +995,13 @@ module.exports = function defineGrammar(dialect) {
 
       error_suppression_expression: $ => prec(PREC.INC, seq('@', $.expression)),
 
-      clone_expression: $ => seq(keyword('clone'), $.primary_expression),
+      clone_expression: $ => seq(
+        keyword('clone'),
+        choice(
+          $.primary_expression,
+          field('arguments', $.arguments),
+        ),
+      ),
 
       primary_expression: $ => choice(
         $._variable,

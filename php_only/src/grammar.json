@@ -5214,8 +5214,21 @@
           "value": "clone"
         },
         {
-          "type": "SYMBOL",
-          "name": "primary_expression"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "primary_expression"
+            },
+            {
+              "type": "FIELD",
+              "name": "arguments",
+              "content": {
+                "type": "SYMBOL",
+                "name": "arguments"
+              }
+            }
+          ]
         }
       ]
     },
@@ -9515,6 +9528,10 @@
     ],
     [
       "heredoc_body"
+    ],
+    [
+      "parenthesized_expression",
+      "argument"
     ]
   ],
   "precedences": [],
